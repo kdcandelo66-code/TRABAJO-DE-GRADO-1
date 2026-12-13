@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}ProducApp{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'bootstrap/dist/css/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+<script defer src="{% static 'sweetalert2/dist/sweetalert2.all.min.js' %}"></script>
+<script defer src="{% static 'js/interfaz.js' %}"></script>
+</head><body>
+{% if user.is_authenticated %}
+<div class="aplicacion"><aside class="barra"><a class="marca" href="{% url 'inicio' %}">ProducApp</a>
+<nav aria-label="Navegación principal">
+{% if user.rol != 'Administrador' %}<a href="{% url 'pedidos' %}">▤ <span>Base de datos</span></a>{% endif %}
+{% if user.rol == 'Empaque' or user.rol == 'Producción' %}<a href="{% url 'cargar_archivo' %}">⇧ <span>Cargar archivo</span></a>{% endif %}
+<a href="{% url 'mapas' %}">⌕ <span>Buscar mapas</span></a>
+{% if user.rol == 'Empaque' %}<a href="{% url 'cartas' %}">▧ <span>Carta de producción</span></a><a href="{% url 'lotes' %}">⬡ <span>Lotes</span></a>{% endif %}
+{% if user.rol == 'Empaque' or user.rol == 'Calidad' %}<a href="{% url 'troquelado' %}">▧ <span>Formulario Troquelado</span></a>{% endif %}
+{% if user.rol == 'Administrador' %}<a href="{% url 'usuarios' %}">◇ <span>Administración</span></a>{% endif %}
+{% if user.rol != 'Empaque' %}<a href="{% url 'auditoria' %}">Auditoría</a>{% endif %}
+</nav><form action="{% url 'salir' %}" method="post">{% csrf_token %}<button class="btn btn-outline-primary w-100">Cerrar sesión</button></form></aside>
+<div class="contenido"><header class="cabecera"><strong>{% block cabecera %}Gestión del proceso de empaque{% endblock %}</strong><span>{{ user.nombre_completo }} · {{ user.rol }}</span></header>
+<main class="principal">{% block contenido %}{% endblock %}</main></div></div>
+{% else %}<main>{% block acceso %}{% endblock %}</main>{% endif %}
+<div id="mensajes" hidden>{% for message in messages %}<span data-tipo="{{ message.tags }}">{{ message }}</span>{% endfor %}</div>
+</body></html>

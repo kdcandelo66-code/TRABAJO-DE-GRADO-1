@@ -1,0 +1,27 @@
+:root{--azul:#527fff;--borde:#283a59;--fondo:#0b1322;--panel:#111c31;--texto:#eef0f6}
+body{background:var(--fondo);color:var(--texto);font-family:system-ui,sans-serif}
+h1{font-size:1.55rem;font-weight:650}h2{font-size:1.1rem;font-weight:650}
+a{color:#91a7ff;text-decoration:none}a:hover{color:#bac7ff}
+.aplicacion{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.barra{background:#111c31;border-right:1px solid var(--borde);display:flex;flex-direction:column;padding:22px 14px;gap:24px}
+.marca{font-size:1.55rem;font-weight:700;color:#5686ff;padding:0 10px}.barra nav{display:grid;gap:6px;flex:1;align-content:start}
+.barra nav a{padding:12px;color:#b1b8c8;border-radius:8px;display:flex;gap:12px;align-items:center}.barra nav a:hover,.barra nav a[aria-current=page]{background:#26365f;color:#bcd2ff}
+.cabecera{background:#111c31;border-bottom:1px solid var(--borde);padding:20px 32px;display:flex;justify-content:space-between;gap:1rem}
+.principal{padding:28px 32px;max-width:1600px}.panel{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:22px;margin-bottom:20px}
+.encabezado{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:20px;flex-wrap:wrap}
+.formulario>div:not(.mt-4),.linea>div{margin-bottom:15px}label{display:block;font-weight:600;margin-bottom:5px}
+input:not([type=checkbox]),select,textarea{background:#10141d;color:var(--texto);border:1px solid #404859;border-radius:7px;padding:9px 12px;max-width:100%}
+input::placeholder,textarea::placeholder{color:#8992a4}input:focus,select:focus,textarea:focus{outline:2px solid #7895ff;outline-offset:1px}
+.formulario input:not([type=checkbox]),.formulario select,.formulario textarea{width:100%}
+.formulario input[type=checkbox]{width:auto;margin-right:8px}.helptext,.text-secondary{color:#abb4c6!important;font-size:.9rem}
+.errorlist{color:#ff9090;padding-left:1.2rem}.linea{border-top:1px solid var(--borde);padding-top:12px}
+.btn-primary{background:var(--azul);border-color:var(--azul)}.btn-outline-primary{color:#aec0ff;border-color:#6375c7}.btn-outline-primary:hover{background:#354bab}
+.btn-outline-danger{color:#ff9999}.btn-outline-secondary{color:#d2d7e3}.table{--bs-table-bg:transparent;--bs-table-color:var(--texto);--bs-table-border-color:var(--borde);margin:0}.table th{color:#aeb8cc;font-weight:600;white-space:nowrap}.table td,.table th{padding:14px 12px;vertical-align:middle}
+.tabla-panel{padding:0}.tabla-panel .paginacion{padding:16px}.busqueda{display:flex;flex:1;gap:10px}.busqueda input{width:100%}
+.rejilla-3,.rejilla-4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.rejilla-4{grid-template-columns:repeat(4,minmax(0,1fr))}.rejilla-3 input,.rejilla-3 select,.rejilla-4 input{display:block;width:100%;margin-top:7px}
+.acciones{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.acciones select{padding:5px;max-width:120px}.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.paginacion{display:flex;gap:18px;align-items:center;color:#b4bdce}.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chip{border:1px solid #444d61;background:#262d3d;color:#dbe3f5;border-radius:20px;padding:6px 15px}.chip.activo{background:#385bff;color:white}.insignia{background:#293b52;border-radius:15px;padding:5px 10px}
+.cargar{text-align:center}.cargar form{max-width:720px;margin:auto}.cargar-icono{font-size:3rem;color:#82a0ff}.campo-archivo{text-align:left}.zona-archivo{display:grid;justify-items:center;gap:14px;border:2px dashed #62729a;border-radius:10px;padding:25px;margin:20px 0}.zona-archivo small{color:#b4bdce}.zona-archivo.activa{border-color:#9bb6ff;background:#263451}.aviso{text-align:left;background:#202d44;border:1px solid #354c73;border-radius:8px;padding:16px}.vista-carta{width:100%;height:650px;border:1px solid var(--borde);background:white}
+.acceso{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#10131a,#202b42);padding:20px}.acceso-panel{width:min(460px,100%);padding:36px;text-align:center}.acceso-panel form{text-align:left}.acceso-panel input{width:100%;margin-bottom:14px}
+.emblema{display:grid;place-items:center;border-radius:50%;width:70px;height:70px;background:var(--azul);color:white;font-size:2rem;font-weight:bold;margin:0 auto 18px}
+@media(max-width:860px){.aplicacion{display:block}.barra{display:block;border:0}.barra nav{display:flex;overflow:auto;white-space:nowrap}.barra form{max-width:180px}.cabecera,.principal{padding:16px}.cabecera{flex-wrap:wrap}.rejilla-3,.rejilla-4{grid-template-columns:1fr}}

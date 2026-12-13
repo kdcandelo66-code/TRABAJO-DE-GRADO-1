@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block acceso %}<div class="acceso"><div class="panel acceso-panel"><div class="emblema">P</div><h1>ProducApp</h1><p class="text-secondary">Sistema de gestión del proceso de empaque</p>
+<form method="post">{% csrf_token %}<label for="usuario">Usuario</label><input id="usuario" name="usuario" autocomplete="username" required>
+<label for="contrasena">Contraseña</label><input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+<button class="btn btn-primary w-100 mt-4">Iniciar sesión</button></form></div></div>{% endblock %}

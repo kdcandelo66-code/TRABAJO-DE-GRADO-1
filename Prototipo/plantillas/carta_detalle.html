@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block cabecera %}Carta de producción{% endblock %}{% block contenido %}<h1>Carta {{ carta.numerador }}</h1><div class="panel"><p>Estado: {{ carta.estado }}</p><p>Pedido: {{ carta.pedido.numero }} · Lote: {{ carta.lote.codigo }}</p><p>Mapa: {{ carta.version.mapa.codigo }} · Versión: {{ carta.version.numero }}</p>
+{% if carta.pdf_emitido %}<iframe class="vista-carta" title="Carta emitida" src="{% url 'carta_previa' carta.pk %}"></iframe>{% endif %}
+{% for clave, valor in carta.medidas_carta.items %}{% if clave != 'formulas' %}<p>{{ clave }}: {{ valor }} mm</p>{% endif %}{% endfor %}
+{% if carta.estado == 'EMITIDA' %}<a class="btn btn-primary" href="{% url 'carta_pdf' carta.pk %}">Descargar PDF</a><form method="post" class="d-inline" action="{% url 'carta_anular' carta.pk %}">{% csrf_token %}<button class="btn btn-outline-danger confirmar" data-mensaje="¿Anular esta carta?">Anular</button></form>{% endif %}</div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block cabecera %}Buscar mapas{% endblock %}{% block contenido %}
+<form method="get" class="panel"><h2>⌕ Búsqueda de mapas de empaque</h2><p class="text-secondary">Busca por referencia o nombre del mueble</p><div class="rejilla-3">
+<label>Buscar referencia<input name="q" value="{{ consulta }}" placeholder="Ej: GLB 3197"></label>
+<label>Filtrar por cliente (opcional)<select name="cliente"><option value="">Todos los clientes</option>{% for c in clientes %}<option value="{{ c }}" {% if cliente == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+<label>Estado<select name="estado"><option value="">Todos los estados</option>{% for valor,nombre in estados %}<option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></label></div><button class="btn btn-primary mt-3">Buscar</button></form>
+{% if user.rol == 'Empaque' or user.rol == 'Calidad' %}<a class="btn btn-outline-primary mb-3" href="{% url 'troquelado' %}">+ Nuevo troquelado</a>{% endif %}
+<div class="tarjetas">{% for mapa in pagina %}<article class="panel"><h2>{{ mapa.codigo }}</h2><p>{{ mapa.referencia_producto }}</p><a class="btn btn-outline-primary" href="{% url 'mapa_detalle' mapa.pk %}">Ver detalle y versiones</a></article>{% empty %}<div class="panel">No se encontraron mapas.</div>{% endfor %}</div><div class="paginacion">{% include 'paginacion.html' %}</div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block cabecera %}Cargar archivo{% endblock %}{% block contenido %}
+<section class="panel cargar"><div class="cargar-icono">⇧</div><h1>Cargar archivo</h1><p class="text-secondary">Sube un archivo Excel, CSV o PDF con datos de producción</p>
+<form method="post" enctype="multipart/form-data" class="formulario">{% csrf_token %}{{ form.non_field_errors }}
+<div class="campo-archivo">{{ form.numero.label_tag }}{{ form.numero }}{{ form.numero.errors }}</div>
+<div class="zona-archivo" id="zona-archivo"><span class="cargar-icono">⇧</span><strong>Arrastra y suelta un archivo aquí</strong>{{ form.archivo }}{{ form.archivo.errors }}<small>Formatos: XLSX, XLS, CSV UTF-8 y PDF con texto tabular (máximo 10 MB)</small></div>
+<button class="btn btn-primary">Cargar archivo</button></form>
+<div class="aviso mt-4"><strong>Información importante</strong><br>El archivo debe tener LOTE, REF, NOMBRE DEL MUEBLE, CANT., CLIENTE, TURNO y FECHA DE ENTREGA. Todas las filas deben corresponder al número real de pedido indicado, tener el mismo cliente y fecha, y referirse a mapas registrados. Los datos se validan antes de guardar. Los PDF escaneados no son compatibles.</div></section>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block contenido %}
+<h1>Bienvenido a ProducApp</h1><p class="text-secondary">Gestión de pedidos y control documental del proceso de empaque.</p>
+<div class="row g-3 mt-2"><div class="col-md-6"><div class="panel"><h2>Mapas de empaque</h2><p>Consulte los mapas y su versión vigente.</p><a class="btn btn-primary" href="{% url 'mapas' %}">Buscar mapas</a></div></div>
+{% if user.rol != 'Administrador' %}<div class="col-md-6"><div class="panel"><h2>Pedidos</h2><p>Consulte la información de pedidos.</p><a class="btn btn-outline-primary" href="{% url 'pedidos' %}">Ver pedidos</a></div></div>{% endif %}</div>
+{% endblock %}

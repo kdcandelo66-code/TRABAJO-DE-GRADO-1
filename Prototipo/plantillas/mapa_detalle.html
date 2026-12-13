@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block contenido %}
+<div class="encabezado"><div><h1>{{ mapa.codigo }}</h1><p class="text-secondary">{{ mapa.referencia_producto }}</p></div>{% if user.rol == 'Empaque' or user.rol == 'Calidad' %}<a class="btn btn-primary" href="{% url 'version_nueva' mapa.pk %}">Nueva versión</a>{% endif %}</div>
+{% if not tiene_vigente %}<div class="alert alert-warning">Sin versión vigente. Contacte a Calidad.</div>{% endif %}
+{% for version in versiones %}<section class="panel"><h2>Versión {{ version.numero }} <span class="badge text-bg-light">{{ version.get_estado_display }}</span></h2><p>Motivo: {{ version.motivo_cambio }} · Pestaña del mapa: {{ version.pestana_mm }} mm</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Bloque</th><th>Largo (mm)</th><th>Ancho (mm)</th><th>Alto (mm)</th><th>Cantidad</th></tr></thead><tbody>{% for medida in version.medidas.all %}<tr><td>{{ medida.get_bloque_display }}</td><td>{{ medida.largo_mm }}</td><td>{{ medida.ancho_mm }}</td><td>{{ medida.alto_mm }}</td><td>{{ medida.cantidad }}</td></tr>{% endfor %}</tbody></table></div>
+<a href="{% url 'version_pdf' version.pk %}" class="btn btn-outline-primary">Descargar PDF</a>
+{% if version.estado == 'BORRADOR' %}{% if user.rol == 'Calidad' or user.rol == 'Empaque' and version.usuario_id == user.id %}<a href="{% url 'version_editar' version.pk %}" class="btn btn-outline-primary">Editar borrador</a>{% endif %}{% endif %}
+{% if user.rol == 'Calidad' and version.estado == 'BORRADOR' %}<form method="post" class="d-inline" action="{% url 'version_publicar' version.pk %}">{% csrf_token %}<button class="btn btn-primary confirmar" data-mensaje="¿Publicar esta versión?">Publicar versión</button></form>{% endif %}</section>
+{% empty %}<div class="panel">Sin versión vigente o sin versiones disponibles.</div>{% endfor %}{% endblock %}
