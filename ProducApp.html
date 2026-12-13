@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProducApp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--ink:#111827;--mu:#6B7280;--ln:#E5E7EB;--pr:#1A5CFF;--ps:#EEF4FF;--pi:#fff;--bad:#DC2626;--ok:#15803D;--okb:#DCFCE7;--wb:#FEF3C7;--w:#92400E;--ib:#DBEAFE;--i:#1E40AF;--rb:#FEE2E2;--r:#B91C1C;--ob:#FFEDD5;--o:#C2410C;--gb:#F3F4F6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1220;--card:#111A2E;--ink:#E5E7EB;--mu:#94A3B8;--ln:#243049;--pr:#5B8CFF;--ps:#172544;--pi:#0B1220;--bad:#FCA5A5;--ok:#6EE7A0;--okb:#12351F;--wb:#3A2E0B;--w:#FCD34D;--ib:#172A52;--i:#93B4FF;--rb:#3F1618;--r:#FCA5A5;--ob:#3B2210;--o:#FDBA74;--gb:#1E293B;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0B1220;--card:#111A2E;--ink:#E5E7EB;--mu:#94A3B8;--ln:#243049;--pr:#5B8CFF;--ps:#172544;--pi:#0B1220;--bad:#FCA5A5;--ok:#6EE7A0;--okb:#12351F;--wb:#3A2E0B;--w:#FCD34D;--ib:#172A52;--i:#93B4FF;--rb:#3F1618;--r:#FCA5A5;--ob:#3B2210;--o:#FDBA74;--gb:#1E293B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}svg{flex:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100dvh}.app>div{min-width:0}
+.side{background:var(--card);border-right:1px solid var(--ln);display:flex;flex-direction:column;position:sticky;top:env(safe-area-inset-top,0px);height:calc(100dvh - env(safe-area-inset-top,0px));align-self:start}
+.logo{color:var(--pr);font-weight:700;font-size:24px;padding:20px 24px;border-bottom:1px solid var(--ln)}
+.side nav{padding:16px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.side button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:12px;color:var(--ink)}
+.side button.on{background:var(--ps);color:var(--pr)}.side .out{margin:0 12px 12px;border-top:1px solid var(--ln);border-radius:0;padding-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--ln);padding:16px 32px}.top h1{font-size:22px;font-weight:600;margin:0}
+.me{display:flex;gap:10px;align-items:center;background:var(--gb);border-radius:10px;padding:8px 14px;line-height:1.25}.me small{color:var(--mu);display:block}
+main{padding:28px 32px 60px;max-width:1200px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px;margin-bottom:20px}
+.card h2,.card h3{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-weight:600}h2{font-size:18px}h3{font-size:16px}
+.bar{display:flex;gap:16px;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap}
+.bar2{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}.bar2 label{min-width:220px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:11px 14px;width:100%}
+.iw{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:10px;background:var(--card);padding:0 12px;color:var(--mu);font-weight:400}.iw.s{flex:1;max-width:560px}.iw input{border:0;padding:11px 0;background:none;outline:0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}.ck{flex-direction:row;align-items:center;font-weight:400;gap:8px}.ck input{width:auto}
+fieldset{border:1px solid var(--ln);border-radius:10px;margin:0 0 16px;display:grid;gap:6px}legend{font-weight:600;font-size:14px}
+button{font:inherit;cursor:pointer}
+.pri,.gh{display:inline-flex;gap:8px;align-items:center;justify-content:center;border-radius:10px;padding:11px 20px;font-weight:600;border:1px solid var(--pr)}
+.pri{background:var(--pr);color:var(--pi)}.gh{background:none;color:var(--pr)}
+.xb{background:none;border:0;padding:6px;border-radius:6px;color:var(--pr)}.xb.dn{color:var(--bad)}
+:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.g2,.g3,.g4{display:grid;gap:16px;margin-bottom:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tw{padding:0;overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:12px 16px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--ln)}
+th{background:var(--bg);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);font-weight:600}tr:last-child td{border:0}td.w{white-space:normal;min-width:170px}.r{text-align:right}
+.bd{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:500}
+.bi{background:var(--ib);color:var(--i)}.bw{background:var(--wb);color:var(--w)}.bk{background:var(--okb);color:var(--ok)}.br{background:var(--rb);color:var(--r)}.bo{background:var(--ob);color:var(--o)}.bn{background:var(--gb);color:var(--mu)}
+.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 20px}.chip{border:0;background:var(--gb);color:var(--ink);padding:8px 16px;border-radius:99px;font-weight:500}.chip.on{background:var(--pr);color:var(--pi)}
+.up{max-width:880px;margin:0 auto;text-align:center}.up h2{justify-content:center}.ci{width:80px;height:80px;border-radius:50%;background:var(--ps);color:var(--pr);display:grid;place-items:center;margin:0 auto 12px}
+.dz{border:2px dashed var(--ln);border-radius:12px;padding:40px 24px;display:flex;flex-direction:column;gap:12px;align-items:center;margin:24px 0;color:var(--mu)}.dz b{color:var(--ink)}
+.info{display:flex;gap:12px;text-align:left;background:var(--ps);border:1px solid var(--ib);color:var(--i);border-radius:10px;padding:16px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.mc{display:flex;flex-direction:column;gap:6px;margin:0}
+.th{height:140px;background:var(--gb);border-radius:8px;display:grid;place-items:center;color:var(--mu);overflow:hidden}.th img,.pv{width:100%;height:100%;object-fit:contain}.pv{max-width:240px;height:150px;display:block;margin:8px 0 16px}
+.mu{color:var(--mu)}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:20px;overflow-x:auto}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 18px;font-weight:500;color:var(--mu);white-space:nowrap}.tabs button.on{color:var(--ink);border-color:var(--pr);font-weight:600}.cks{width:18px;height:18px;padding:0}td select{padding:6px 10px;width:auto}.ad2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px}.ad2 .card{margin:0}.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.err{color:var(--bad);margin:8px 0;padding-left:18px}.err:empty{display:none}
+.em{padding:32px;text-align:center;background:var(--card);border:1px dashed var(--ln);border-radius:12px;color:var(--mu)}
+.msg{margin:0 0 16px;font-weight:500}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+dialog{border:1px solid var(--ln);border-radius:14px;background:var(--card);color:var(--ink);padding:24px;width:min(640px,94vw);max-height:90vh}dialog::backdrop{background:rgba(5,10,25,.55)}dialog h2{margin:0 0 12px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:30}#toast.on{opacity:1;transform:translate(-50%,0)}
+.lgw{min-height:100dvh;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg),var(--ps));padding:20px}
+.lgc{background:var(--card);border-radius:20px;padding:36px 40px;width:min(480px,100%);display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 30px rgba(30,64,175,.12)}
+.lgc h1{text-align:center;margin:0;font-size:32px}.lgc>p{text-align:center;margin:0}.lgc a{text-align:center;color:var(--pr);font-weight:600;text-decoration:none}
+.lgi{width:80px;height:80px;border-radius:50%;background:var(--pr);color:var(--pi);display:grid;place-items:center;margin:0 auto}
+.sw{overflow:hidden;background:#fff;border:1px solid var(--ln);border-radius:12px}
+#sheet{width:945px;height:1140px;position:relative;background:#fff;color:#000;font:700 9px Arial,Helvetica,sans-serif}
+.x{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;white-space:nowrap}
+.v{position:absolute;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;white-space:nowrap;line-height:1}
+.x img{width:100%;height:100%;object-fit:contain}
+.e{width:100%;height:100%;min-width:0;border:0;background:none;font:inherit;text-align:center;color:inherit;padding:0;text-decoration:inherit;border-radius:0}
+.e:hover,.e:focus{background:#fff9c4;outline:0}.hl .e:not(:disabled){background:#fff200}.e:disabled{cursor:not-allowed}
+.bar2 small{display:block;font-weight:400}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto}.side nav{flex-direction:row;padding:8px}.side button{white-space:nowrap}.logo{border:0;padding:12px 16px}.side .out{margin:0;border:0;padding:12px}.top,main{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:letter;margin:.4in}
+@media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:fixed;left:0;top:0;zoom:.78!important}.e{background:none!important}}
+</style></head><body>
+<div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='producapp-v2',app=$('#app'),dlg=$('#dlg');
+let S,view='db',F={};
+const ROLES=['Auxiliar de Producción','Jefe de Producción','Control de Calidad','Administrador'];
+const NAV=[['db','Base de datos','database'],['up','Cargar archivo','upload'],['map','Buscar mapas','search'],['carta','Carta de producción','file'],['lotes','Lotes','package'],['troq','Formulario Troquelado','file'],['adm','Administración','shield']];
+const I={database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>',package:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',edit:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-4 1 1-4Z"/>',trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',filter:'<path d="M22 3H2l8 9.46V19l4 2v-8.54Z"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 7L2 7"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',in:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10),fdd=s=>s?new Date(s+'T00:00').toLocaleDateString('es-CO'):'',nf=n=>Number(n).toLocaleString('es-CO');
+const nk=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const up=s=>String(s??'').trim().replace(/\s+/g,' ').toUpperCase();
+const nd=s=>{s=String(s).trim();let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=s.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+const dia=s=>new Date(s+'T00:00').toLocaleDateString('es-CO',{weekday:'long'}).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const fdt=s=>s?s.split('-').reverse().join('/'):'',fen=s=>s?dia(s)+' '+fdt(s):'';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('on'),2800)};
+const sha=async s=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pa:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return btoa('pa:'+s)}};
+const show=h=>{dlg.innerHTML=h;if(!dlg.open)dlg.showModal()},done=m=>{save();dlg.close();render();toast(m)};
+const BG={Pendiente:'bw',Completado:'bk',Activo:'bi'},bd=t=>`<span class="bd ${BG[t]}">${t}</span>`;
+const fl=(l,n,v='',x='')=>`<label>${l}<input name="${n}" value="${esc(v)}" ${x}></label>`;
+const sl=(l,n,o,v)=>`<label>${l}<select name="${n}">${o.map(x=>`<option${x==v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+const ST={Activos:'Activo',Pendientes:'Pendiente',Completados:'Completado'};
+const recOf=l=>S.recs.find(r=>r.lote===up(l)),trOf=ref=>S.troq.find(t=>t.ref===ref);
+
+/* Fórmulas de la carta (iguales a las de la hoja de cálculo)
+   TAPA  caja:  largo = mapa largo + 20 · ancho = mapa ancho + 25 · pestaña = mapa pestaña + 3
+         lámina: largo = caja largo + 2 × pestaña caja · ancho = caja ancho + 2 × pestaña caja
+   BASE  mapa = mapa de la tapa
+         caja:  largo = mapa largo + 5 · ancho = mapa ancho + 10 · pestaña = pestaña caja tapa
+         lámina: largo = caja largo + 2 × pestaña · ancho = caja ancho + 2 × pestaña */
+const rd=n=>Math.round(n*100)/100;
+function calc(t){const v=['ml','ma','mp'].map(k=>t?.[k]),ok=v.every(x=>x!==''&&x!=null&&!isNaN(+x));
+ if(!ok)return{ok,tc:['','',''],tl:['',''],bc:['','',''],bl:['','']};
+ const[L,A,P]=v.map(Number),tc=[L+20,A+25,P+3],bc=[L+5,A+10,tc[2]];
+ return{ok,tc:tc.map(rd),tl:[tc[0]+2*tc[2],tc[1]+2*tc[2]].map(rd),bc:bc.map(rd),bl:[bc[0]+2*bc[2],bc[1]+2*bc[2]].map(rd)}}
+
+async function seed(){const h=await sha('Producapp2026'),V='PP 6590 - VIRTUAL MUEBLES',CO=n=>'PP '+n+' - COLCERAMICA',NV='PP 6534 - EXP. NOVEY PANAMA',
+ R=(lote,ref,nom,cant,cli,turno,f='2026-02-20')=>({lote,ref,nom,cant,cli,turno,f}),L=(n,est,refs,f,obs)=>({n,est,refs,f,obs}),T=(ref,prod,ml,ma,mp)=>({ref,prod,logo:'RTA',num:'',nc:'',obs:'',img:'',ml,ma,mp});
+ return{ses:null,users:[['qcristian127',ROLES[0]],['jefe.produccion',ROLES[1]],['calidad',ROLES[2]],['admin',ROLES[3]]].map(x=>({u:x[0],role:x[1],h})),
+ recs:[R('92219','MEW 2181','MESA DE NOCHE NAPOLES x 2',70,V,2),R('92207','GLB 3197','GABINETE DE BAÑO LUMO',50,V,2),R('92192','ELW 1464','ESCRITORIO AXIS',60,V,2),R('92196','ELW 762','ESCRITORIO 80 CAJON',170,V,2),
+  R('92117','MGP 4339','MUEBLE PLUS VESSEL ELEVADO 70',30,CO(6581),2),R('92099','MLR 5215','MUEBLE SORRENTO PARA LAVAMANOS',30,CO(6574),2),R('91809','PFC 10466','PANEL DE TV VANCE',40,NV,2),R('92066','MMP 3387','MUEBLE ALUVIA 40 X 35',30,CO(6567),2),
+  R('90895','CLR 3353','CLOSET TRADICION',80,'PP 6450 - VIRTUAL MUEBLES',2),R('91121','RLR 6524','RACK TV LIMA',50,'PP 6465 - VIRTUAL MUEBLES',2),R('91801','BLB 9961','ORGANIZADOR CUBICO LENA 6 CUBOS',40,NV,2),R('92118','MZB 9203','MUEBLE ALUVIA ELEVADO 45X45',30,CO(6581),2),
+  R('92115','MZB 9202','MUEBLE ALUVIA ELEVADO 40X35',60,CO(6580),2),R('91766','PFW 12155','PANEL TV BEIJING',50,'PP 6523 - VIRTUAL MUEBLES',2),R('92198','ELZ 3298','ESCRITORIO OFFICE 8',200,V,1),R('91802','BLW 9962','ORGANIZADOR CUBICO LENA 8 CUBOS LITE',40,NV,1),
+  R('92222','MFW 11383','MESA DE NOCHE BARILO',90,V,1),R('92122','MLG 10135','MUEBLE ALUVIA 40X35',60,CO(6582),1),R('91447','AHM 3221','ARMARIO WOMAN CON ESPEJO',50,'PP 6497 - VIRTUAL MUEBLES',1),R('92011','MFC 12645','MESA TV HOPE 65"',90,'PP 6556 - VIRTUAL MUEBLES',1),
+  R('92134','MLC 10086','MUEBLE ALUVIA EL 60',45,CO(6585),1),R('92070','MMT 10143','MUEBLE PONTUS VITAL 80',30,CO(6568),1),R('92162','BLW 557','BIBLIOTECA LISA 180 ECO',140,V,3,'2026-02-14')],
+ lotes:[L('LOTE-2026-001','Activo',['92219','92207','92192'],'2026-02-20','Pedido PP 6590 - Virtual Muebles'),L('LOTE-2026-002','Pendiente',['92117','92099','92066'],'2026-02-20','Colcerámica'),L('LOTE-2026-003','Completado',['92162'],'2026-02-14','Completado exitosamente')],
+ troq:[T('MEW 2181','MESA DE NOCHE NAPOLES x 2','100','100','100'),T('GLB 3197','GABINETE DE BAÑO LUMO','100','100','100'),T('BLW 557','BIBLIOTECA LISA 180 ECO','100','100','100')]}}
+
+const listD=()=>{const q=nk(F.dq||''),r=S.recs.filter(x=>(!F.dc||x.cli===F.dc)&&(!F.dt||String(x.turno)===F.dt)&&(!F.df||x.f===F.df)&&nk(x.lote+' '+x.ref+' '+x.nom+' '+x.cli).includes(q));
+ return r.length?`<div class="card tw"><table><thead><tr><th>Lote<th>Ref<th>Nombre del mueble<th class="r">Cant.<th>Cliente<th class="r">Turno<th>Fecha de entrega<th class="r">Acciones</thead><tbody>${r.map(x=>{const k=esc(x.lote);return`<tr><td><b>${k}</b><td>${esc(x.ref)}<td class="w">${esc(x.nom)}<td class="r">${nf(x.cant)}<td class="w">${esc(x.cli)}<td class="r">${esc(x.turno)}<td>${fen(x.f)}<td class="r"><button class="xb" data-a="goL" data-k="${k}" aria-label="Ver carta del lote ${k}" title="Ver carta">${ic('file')}</button><button class="xb" data-a="editR" data-k="${k}" aria-label="Editar lote ${k}" title="Editar">${ic('edit')}</button><button class="xb dn" data-a="delR" data-k="${k}" aria-label="Eliminar lote ${k}" title="Eliminar">${ic('trash')}</button>`}).join('')}</tbody></table></div><p class="mu">${r.length} de ${S.recs.length} registros</p>`:'<p class="em">Ningún registro coincide con los filtros. Cámbialos o carga un registro nuevo.</p>'};
+const listL=()=>{const q=(F.lq||'').toLowerCase(),s=ST[F.lc],r=S.lotes.filter(x=>(!s||x.est===s)&&(x.n+' '+x.obs+' '+x.refs.join(' ')).toLowerCase().includes(q));
+ return r.length?`<div class="card tw"><table><thead><tr><th>Número de lote<th>Estado<th>Registros<th>Fecha<th>Observaciones<th class="r">Acciones</thead><tbody>${r.map(x=>{const k=esc(x.n);return`<tr><td><b>${k}</b><td>${bd(x.est)}<td>${x.refs.length} lote(s)<td>${fdd(x.f)}<td>${esc(x.obs)}<td class="r"><button class="xb" data-a="viewL" data-k="${k}" aria-label="Ver ${k}">${ic('eye')}</button><button class="xb" data-a="editL" data-k="${k}" aria-label="Editar ${k}">${ic('edit')}</button><button class="xb dn" data-a="delL" data-k="${k}" aria-label="Eliminar ${k}">${ic('trash')}</button>`}).join('')}</tbody></table></div>`:'<p class="em">No hay lotes con esos criterios. Crea uno nuevo para empezar.</p>'};
+/* Administración: permisos por rol, auditoría y usuarios */
+const MODS=[['db','Base de datos'],['up','Cargar archivo'],['map','Buscar mapas'],['carta','Carta de producción'],['lotes','Lotes'],['troq','Formulario Troquelado'],['adm','Administración']];
+const PERM0={'Auxiliar de Producción':['db','up','map','carta','lotes','troq'],'Jefe de Producción':['db','up','map','carta','lotes','troq'],'Control de Calidad':['db','map','carta','troq'],'Administrador':MODS.map(m=>m[0])};
+const can=m=>!!S.ses&&(S.ses.role==='Administrador'&&m==='adm'||(S.perms[S.ses.role]||[]).includes(m));
+const first=()=>NAV.map(n=>n[0]).find(can)||'db';
+const aud=(act,det='',u)=>{S.audit.unshift({t:new Date().toISOString(),u:u||S.ses?.u||'-',act,det:String(det)});if(S.audit.length>5000)S.audit.length=5000};
+const fts=s=>{const d=new Date(s);return d.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',hour12:false})};
+const ldate=s=>{const d=new Date(s);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const audF=()=>S.audit.filter(a=>(!F.au||a.u===F.au)&&(!F.aa||a.act===F.aa)&&(!F.ad1||ldate(a.t)>=F.ad1)&&(!F.ad2||ldate(a.t)<=F.ad2));
+const listA=()=>{const all=audF(),lim=F.at==='a'?500:8,r=all.slice(0,lim);
+ return r.length?`<div class="card tw"><table><thead><tr><th>Fecha y hora<th>Usuario<th>Acción${F.at==='a'?'<th>Detalle':''}</thead><tbody>${r.map(a=>`<tr><td>${fts(a.t)}<td>${esc(a.u)}<td><b>${esc(a.act)}</b>${F.at==='a'?`<td class="w">${esc(a.det)}`:''}`).join('')}</tbody></table></div><p class="mu">Mostrando ${r.length} de ${all.length} registros de auditoría${all.length>lim?' (los más recientes)':''}.</p>`:'<p class="em">No hay registros de auditoría con esos filtros.</p>'};
+const audBar=()=>{const us=[...new Set(S.audit.map(a=>a.u))].sort(),ac=[...new Set(S.audit.map(a=>a.act))].sort(),o=(l,v)=>l.map(x=>`<option${v===x?' selected':''}>${esc(x)}</option>`).join('');
+ return`<div class="g4"><label>Usuario<select data-f="au"><option value="">Todos</option>${o(us,F.au)}</select></label><label>Acción<select data-f="aa"><option value="">Todas</option>${o(ac,F.aa)}</select></label><label>Desde<input type="date" data-f="ad1" value="${F.ad1||''}"></label><label>Hasta<input type="date" data-f="ad2" value="${F.ad2||''}"></label></div>`};
+const activeAdmins=()=>S.users.filter(u=>u.act&&u.role==='Administrador').length;
+function admV(){const tb=F.at||'u',T=[['u','Usuarios'],['r','Roles y permisos'],['a','Auditoría']].map(([k,l])=>`<button class="${tb===k?'on':''}" data-a="atab" data-k="${k}">${l}</button>`).join('');
+ let b;
+ if(tb==='u')b=`<div class="ad2"><div class="card"><h2>Usuarios</h2><div class="acts" style="justify-content:flex-start;margin:0 0 16px"><button class="pri" data-a="newU">${ic('plus')}Nuevo usuario</button></div><div class="tw" style="border:1px solid var(--ln);border-radius:10px"><table><thead><tr><th>Usuario<th>Rol<th>Estado<th></thead><tbody>${S.users.map(u=>`<tr><td><b>${esc(u.u)}</b><td><select data-urole="${esc(u.u)}" aria-label="Rol de ${esc(u.u)}">${ROLES.map(r=>`<option${r===u.role?' selected':''}>${r}</option>`).join('')}</select><td>${u.act?'<span class="bd bk">Activo</span>':'<span class="bd bn">Inactivo</span>'}<td class="r"><button class="xb" data-a="editU" data-k="${esc(u.u)}" aria-label="Editar ${esc(u.u)}">${ic('edit')}</button>`).join('')}</tbody></table></div><p class="mu">Los usuarios no se eliminan: se desactivan para conservar la trazabilidad.</p></div><div class="card"><h2>Auditoría (consulta)</h2>${audBar()}<div id="list">${listA()}</div><button class="gh" data-a="atab" data-k="a">Ver auditoría completa</button></div></div>`;
+ else if(tb==='r')b=`<div class="card"><h2>Matriz de roles y permisos</h2><p class="mu">Marca los módulos a los que puede entrar cada rol. El acceso a Administración del rol Administrador no se puede retirar, para no perder el control del sistema.</p><div class="tw"><table><thead><tr><th>Módulo${ROLES.map(r=>`<th style="text-align:center">${r}`).join('')}</thead><tbody>${MODS.map(([m,l])=>`<tr><td><b>${l}</b>${ROLES.map(r=>{const fx=r==='Administrador'&&m==='adm';return`<td style="text-align:center"><input type="checkbox" class="cks" data-perm="${r}|${m}"${(S.perms[r]||[]).includes(m)||fx?' checked':''}${fx?' disabled':''} aria-label="${r}: ${l}">`}).join('')}`).join('')}</tbody></table></div><p class="mu">Los cambios se aplican de inmediato y quedan registrados en la auditoría.</p></div>`;
+ else b=`<div class="card"><div class="bar" style="margin-bottom:8px"><h2 style="margin:0">Registro de auditoría</h2><button class="gh" data-a="expA">Exportar CSV</button></div><p class="mu">Cada operación queda registrada con usuario, fecha, hora y detalle. Los registros no se pueden modificar ni borrar desde la aplicación.</p>${audBar()}</div><div id="list">${listA()}</div>`;
+ return`<div class="tabs" role="tablist">${T}</div>${b}`}
+function openU(k){const o=k?S.users.find(u=>u.u===k):{u:'',role:ROLES[0],act:true};
+ show(`<form data-f="usr" data-k="${esc(k||'')}" novalidate><h2>${k?'Editar usuario':'Nuevo usuario'}</h2><ul class="err"></ul><div class="g2">${fl('Usuario','u',o.u,'autocomplete="off"'+(k?' readonly':''))}${sl('Rol','role',ROLES,o.role)}${k?sl('Estado','act',['Activo','Inactivo'],o.act?'Activo':'Inactivo'):''}</div><div class="g2">${fl(k?'Nueva contraseña (opcional)':'Contraseña','p','','type="password" autocomplete="new-password"')}${fl('Confirmar contraseña','p2','','type="password" autocomplete="new-password"')}</div><p class="mu">Mínimo 8 caracteres, con letras y números. La contraseña se guarda cifrada (SHA-256), nunca en texto plano.</p><div class="acts"><button type="button" class="gh" data-a="close">Cancelar</button><button class="pri">Guardar usuario</button></div></form>`)}
+const LISTS={db:listD,lotes:listL,adm:listA};
+const resM=()=>{const q=nk(F.mq||''),r=S.troq.filter(t=>(!F.mc||S.recs.some(x=>x.ref===t.ref&&x.cli===F.mc))&&nk(t.ref+' '+t.prod).includes(q));
+ return r.length?`<div class="mg">${r.map(t=>{const c=calc(t),n=S.recs.filter(x=>x.ref===t.ref).length;return`<div class="card mc"><div class="th">${t.img?`<img src="${t.img}" alt="Mapa de ${esc(t.ref)}">`:'Sin imagen del mapa'}</div><b>${esc(t.ref)}</b><span class="mu">${esc(t.prod)} · ${n} lote(s)</span><span>Mapa: ${esc(t.ml)} × ${esc(t.ma)} × ${esc(t.mp)}</span><span>Lámina tapa: ${c.tl.join(' × ')} · Caja: ${c.tc.join(' × ')}</span><span>Lámina base: ${c.bl.join(' × ')} · Caja: ${c.bc.join(' × ')}</span><div class="acts"><button class="gh" data-a="goT" data-k="${esc(t.ref)}">Editar</button><button class="pri" data-a="goC" data-k="${esc(t.ref)}">Ver carta</button></div></div>`}).join('')}</div>`:'<p class="em">No se encontraron mapas. Registra uno en Formulario Troquelado.</p>'};
+const imgP=()=>{const s=F.img??trOf(F.te)?.img;return s?`<img class="pv" src="${s}" alt="Vista previa del mapa">`:''};
+const clis=()=>[...new Set(S.recs.map(x=>x.cli))].sort();
+
+const loginV=()=>`<div class="lgw"><form class="lgc" data-f="login" novalidate><div class="lgi">${ic('in',34)}</div><h1>ProducApp</h1><p class="mu">Sistema de gestión de producción</p><ul class="err"></ul><label>Usuario / Correo<span class="iw">${ic('mail')}<input name="u" autocomplete="username" placeholder="usuario@empresa.com"></span></label><label>Contraseña<span class="iw">${ic('lock')}<input name="p" type="password" autocomplete="current-password" placeholder="••••••••"></span></label><label>Rol de usuario<select name="r">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></label><button class="pri">Iniciar sesión</button><a href="#" data-a="forgot">¿Olvidaste tu contraseña?</a><details class="mu"><summary>Cuenta de demostración</summary>Usuario qcristian127, contraseña Producapp2026, rol Auxiliar de Producción.</details></form></div>`;
+const dbV=()=>`<div class="bar"><span class="iw s">${ic('search')}<input data-f="dq" value="${esc(F.dq||'')}" placeholder="Buscar por lote, referencia, mueble o cliente..." aria-label="Buscar"></span><button class="pri" data-a="newR">${ic('plus')}Cargar nuevo registro</button></div><div class="card"><h3>${ic('filter')}Filtros rápidos</h3><div class="g3"><label>Cliente<select data-f="dc"><option value="">Todos</option>${clis().map(o=>`<option${F.dc==o?' selected':''}>${esc(o)}</option>`).join('')}</select></label><label>Turno<select data-f="dt"><option value="">Todos</option>${[...new Set(S.recs.map(x=>String(x.turno)))].sort().map(o=>`<option${F.dt==o?' selected':''}>${esc(o)}</option>`).join('')}</select></label><label>Fecha de entrega<input type="date" data-f="df" value="${F.df||''}"></label></div></div><div id="list">${listD()}</div>`;
+const upV=()=>`<div class="card up"><div class="ci">${ic('upload',32)}</div><h2>Cargar archivo</h2><p class="mu">Sube un archivo Excel, CSV o PDF con los datos de producción</p><div class="dz" id="dz">${ic('upload',44)}<b>Arrastra y suelta un archivo aquí</b><span>o</span><button class="pri" data-a="pick">Seleccionar archivo</button><small>Formatos aceptados: .xlsx, .xls, .csv, .pdf (máx. 10MB)</small><input id="fi" type="file" accept=".xlsx,.xls,.csv,.pdf" hidden></div><div id="res"></div><div class="info">${ic('info')}<div><b>Información importante</b><br>El archivo debe tener las columnas: LOTE, REF, NOMBRE DEL MUEBLE, CANT., CLIENTE, TURNO y FECHA DE ENTREGA (igual que la hoja Datos). Los lotes que ya existen se omiten.</div></div></div>`;
+const mapV=()=>`<form class="card" data-f="mapq"><h2>${ic('search')}Búsqueda de mapas de empaque</h2><p class="mu">Busca por referencia o nombre del mueble</p><div class="g2"><label>Buscar referencia<input name="q" placeholder="Ej: GLB 3197" value="${esc(F.mq||'')}"></label><label>Filtrar por cliente (opcional)<select name="c"><option value="">Todos los clientes</option>${clis().map(c=>`<option${F.mc==c?' selected':''}>${esc(c)}</option>`).join('')}</select></label></div><button class="pri">${ic('search')}Buscar</button></form><div id="res">${F.m?resM():''}</div>`;
+const lkS=()=>{const r=recOf(F.cl||'');if(!F.cl)return'Escribe un número de lote.';if(!r)return'#N/A: el lote no está en la base de datos.';return esc(r.ref+' · '+r.nom)+(trOf(r.ref)?'':' · Sin mapa registrado: escribe las medidas del mapa en la carta.')};
+const cartaV=()=>{if(!S.recs.length)return'<p class="em">La base de datos está vacía. Carga registros para generar la carta.</p>';
+ if(F.cl==null)F.cl=S.recs[0].lote;
+ return`<div class="card bar2"><label>Número de lote<input id="lk" list="ll" value="${esc(F.cl)}" autocomplete="off" inputmode="numeric"><datalist id="ll">${S.recs.map(r=>`<option value="${esc(r.lote)}">${esc(r.ref+' · '+r.nom)}</option>`).join('')}</datalist><small class="mu" id="lks">${lkS()}</small></label><label class="ck"><input type="checkbox" id="hl"${F.hl?' checked':''}>Resaltar campos editables</label><button class="pri" data-a="print">${ic('file')}Imprimir carta</button></div><div class="sw" id="sw"><div id="sheet" class="${F.hl?'hl':''}">${sheet()}</div></div>`};
+const lotesV=()=>`<div class="bar"><span class="iw s">${ic('search')}<input data-f="lq" value="${esc(F.lq||'')}" placeholder="Buscar lotes..." aria-label="Buscar lotes"></span><button class="pri" data-a="newL">${ic('plus')}Crear lote nuevo</button></div><div class="card chips"><b>Filtrar por estado:</b>${['Todos','Activos','Pendientes','Completados'].map(c=>`<button class="chip${(F.lc||'Todos')===c?' on':''}" data-a="chip" data-k="${c}">${c}</button>`).join('')}</div><div id="list">${listL()}</div>`;
+const calcP=t=>{const c=calc(t);return c.ok?`<div class="g2"><div class="info"><div><b>Tapa</b><br>Caja: ${c.tc.join(' × ')}<br>Lámina: ${c.tl.join(' × ')}</div></div><div class="info"><div><b>Base</b><br>Caja: ${c.bc.join(' × ')}<br>Lámina: ${c.bl.join(' × ')}</div></div></div>`:'<p class="mu">Escribe largo, ancho y pestaña del mapa para calcular caja y lámina.</p>'};
+const troqV=()=>{const t=trOf(F.te)||null,g=k=>esc(t?.[k]??''),
+ fi=(p,l,ty='text',x='')=>`<label>${l}<input name="${p}" type="${ty}" step="any" value="${g(p)}" ${x}></label>`;
+ return`<form class="card" data-f="troq" novalidate><h2>${t?'Editar troquelado':'Nuevo troquelado'}</h2><p class="mu">El mapa se guarda por referencia. La carta lo toma automáticamente al escribir un lote con esa referencia.</p><ul class="err"></ul><div class="g3">${fi('ref','Referencia (ej. GLB 3197)','text','list="rl"'+(t?' readonly':''))}${fi('prod','Nombre del mueble')}${fi('logo','Logo')}${fi('num','Numerador')}${fi('nc','Número de cajas','number')}</div><datalist id="rl">${[...new Set(S.recs.map(r=>r.ref))].map(r=>`<option value="${esc(r)}">`).join('')}</datalist><label>Observaciones<textarea name="obs" rows="2">${g('obs')}</textarea></label><label>Imagen del mapa de troquelado<input type="file" id="mi" accept="image/*"></label><div id="mp">${imgP()}</div><h3>Medidas de mapa</h3><div class="g3">${fi('ml','Largo','number')}${fi('ma','Ancho','number')}${fi('mp','Pestaña','number')}</div><div id="cp">${calcP(t)}</div><div class="acts"><button class="pri">Guardar troquelado</button></div></form>`};
+const TT={db:'Base de datos',up:'Cargar archivo',map:'Buscar mapas',carta:'Carta de producción',lotes:'Lotes',troq:'Formulario Troquelado',adm:'Administración: usuarios, roles y auditoría'};
+function shell(){const u=S.ses;return`<div class="app"><aside class="side"><div class="logo">ProducApp</div><nav>${NAV.filter(n=>can(n[0])).map(n=>`<button data-a="tab" data-k="${n[0]}" class="${view===n[0]?'on':''}">${ic(n[2])}${n[1]}</button>`).join('')}</nav><button class="out" data-a="out">${ic('logout')}Cerrar sesión</button></aside><div><div class="top"><h1>${TT[view]}</h1><div class="me">${ic('user')}<span>${esc(u.u)}<small>${u.role}</small></span></div></div><main>${({db:dbV,up:upV,map:mapV,carta:cartaV,lotes:lotesV,troq:troqV,adm:admV})[view]()}</main></div></div>`}
+const fit=()=>{const w=$('#sw');if(w)$('#sheet').style.zoom=Math.min(1,w.clientWidth/945)};
+const render=()=>{app.innerHTML=S.ses?shell():loginV();fit()};
+addEventListener('resize',fit);
+
+/* Carta de producción: réplica de la hoja (lienzo de 945 × 1140 px). Los campos se llenan por BUSCARV del lote. */
+const X=(x,y,w,h,c,s='')=>`<div class="x" style="left:${x}px;top:${y}px;${w?'width:'+w+'px;':''}${h?'height:'+h+'px;':''}${s}">${c}</div>`;
+const LB={lote:'Lote','t.num':'Numerador tapa','b.num':'Numerador base','t.nc':'Número de cajas',ml:'Mapa largo',ma:'Mapa ancho',mp:'Mapa pestaña'};
+const N=(p,v,dis)=>`<input class="e" data-p="${p}" value="${esc(v)}" aria-label="${LB[p]}"${dis?' disabled':''}${/^m/.test(p)?' inputmode="decimal"':''}>`;
+const BX='border:1.5px solid #000;',B1='border:1px solid #000;font-size:9px;',NA='#N/A';
+const TB=(x,y,w,hd,r,lw,c)=>X(x,y,w,14,hd,B1)+r.map((a,i)=>(lw?X(x,y+14+i*14,lw,14,a[0],B1):'')+X(x+lw,y+14+i*14,w-lw,14,a[1],B1+(lw?'background:'+c+';':''))).join('');
+function blk(r,t,k,y){const T=k=='t',c=T?'#adb9ca':'#a6a6a6',hy=new Date(),C=calc(t),off=!r,
+ q=T?{cy:237,n:[179,27],ol:[261,55],ob:[203,72,242,153],tr:[727,105,135],fe:[478,162,182,199],l:[538,173,257,42],w:842}:{cy:203,n:[192,26],ol:[190,46],ob:[137,66,198,94],tr:[718,95,108],fe:[475,145,161,178],l:[536,134,257,54],w:740},
+ cy=y+q.cy,by=cy+146,v=x=>r?esc(x):NA,fe=r?fdt(r.f):NA,dn=r?dia(r.f):NA,bs='font-size:9px;',lote=esc(up(F.cl||''));
+ let h=X(55,y,q.w,19,'CARTA DE PRODUCCION LEGO','background:#d0cece;font-size:11px;')
+ +X(q.n[0],y+q.n[1],112,14,N(k+'.num',t?.num??'',off),'font-size:10px;')
+ +X(T?385:55,y+q.n[1],0,14,T?hy.toLocaleDateString('es-CO'):hy.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'2-digit'}).replace(/\//g,'-'),'color:#bbb;font-weight:400;')
+ +(T?X(55,y+q.n[1],110,14,'LOGO: '+esc(t?.logo||''),'justify-content:flex-start;font-size:10px;'):'')
+ +X(440,y+30,110,12,'MAPA DE TROQUELADO','font-size:8px;font-weight:400;')+X(459,y+45,131,54,t?.img?`<img src="${t.img}" alt="Mapa de troquelado">`:'',BX)+X(693,y+18,100,54,'',BX)
+ +X(q.ol[0],y+q.ol[1],0,13,'OBSERVACIONES'+(T?'':':'),'font-size:10px;')
+ +X(q.ob[0],y+q.ob[1],q.ob[2],q.ob[3],esc(t?.obs),BX+'align-items:flex-start;justify-content:flex-start;text-align:left;white-space:pre-wrap;padding:3px;font-size:10px;')
+ +X(q.tr[0],y+q.tr[1],50,10,'TURNO','font-size:8px;font-weight:400;')+X(q.tr[0]-15,y+q.tr[2],80,22,v(r?.turno),'font-size:20px;')
+ +X(q.fe[0],y+q.fe[1],0,10,'FECHA'+(T?'':':'),'font-size:8px;')+X(q.fe[0]-12,y+q.fe[2],80,13,dn,'font-size:11px;')+X(q.fe[0]-12,y+q.fe[3],80,13,fe,'font-size:11px;')
+ +X(q.l[0],y+q.l[1],q.l[2],q.l[3],'',BX)+X(q.l[0],y+q.l[1],98,q.l[3],'MEDIDA DE<br>LAMINA',BX+'font-size:8px;')
+ +`<div class="v" style="left:812px;top:${y+(T?165:152)}px;font-size:13px">${r?dn+' '+fe:NA}</div><div class="v" style="left:850px;top:${y+(T?58:73)}px;font-size:46px">${T?'TAPA':'BASE'}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${r?lote:NA}</div>`
+ +X(55,cy,555,18,'','background:'+c)+X(60,cy,0,18,v(r?.ref),'font-size:10px;')+X(230,cy,380,18,v(r?.nom),'font-size:11px;')
+ +(T?X(60,cy+22,380,12,v(r?.cli),'font-size:10px;'):X(55,cy+36,0,20,'BASE','font-size:16px;'))
+ +X(445,cy+22,68,10,'CANTIDAD','font-size:8px;')+X(445,cy+36,68,15,v(r?.cant),'background:'+c+';'+bs)
+ +(T?X(538,cy+36,97,15,N('lote',F.cl||''),BX+'font-size:8px;'):X(540,cy+22,95,10,'LOTE','font-size:8px;')+X(540,cy+36,95,15,r?lote:NA,'background:'+c+';'+bs))
+ +(T?'':X(695,cy+22,98,10,'# CAJA','font-size:8px;'))+X(695,cy+36,98,15,T?N('t.nc',t?.nc??'',off):esc(t?.nc),'background:'+c+';'+bs)
+ +TB(330,cy+60,183,T?'MEDIDAS DE MAPA':'MEDIDAS MAPA',T?[['LARGO',N('ml',t?.ml??'',off)],['ANCHO',N('ma',t?.ma??'',off)],['PESTAÑA',N('mp',t?.mp??'',off)]]:[['LARGO',esc(t?.ml)],['ANCHO',esc(t?.ma)],['PESTAÑA',esc(t?.mp)]],110,c)
+ +TB(538,cy+60,147,T?'LAMINA':'MEDIDA LAMINA',(T?C.tl:C.bl).map(x=>['',x]),0)+TB(695,cy+60,98,'MEDIDA CAJA',(T?C.tc:C.bc).map(x=>['',x]),0)
+ +X(55,cy+115,0,12,'OK PRODUCIR: ____________________________','font-size:9px;')
+ +X(55,cy+124,385,17,'VERIFICACION DE MEDIDAS','background:#d9d9d9;'+bs)+X(447,cy+124,348,17,'VERIFICACION DE ELEMENTOS ADICIONALES','background:#d9d9d9;'+bs)
+ +X(55,by,385,160,'',BX)+X(447,by,348,160,'',BX);
+ [['NOMBRE DEL RESPONSABLE',63,142],['LARGO',233,37],['ANCHO',283,37],['PESTAÑA',333,37],['CANTIDAD',378,55]].forEach(a=>h+=X(a[1],by+6,a[2],12,a[0],'font-size:8px;'));
+ ['TROQUELADO','RANURADO','NIVELADO','GRAPADO'].forEach((n,i)=>{const rr=by+26+i*33;h+=X(63,rr+8,165,12,n+' _______________','justify-content:flex-start;font-size:8px;');[[233,37],[283,37],[333,37],[378,55]].forEach(b=>h+=X(b[0],rr,b[1],26,'',BX))});
+ h+=X(450,by+3,342,10,'MARCAR CON (SI) O (NO) SEGÚN SEA LA NECESIDAD DEL LOTE','font-size:7px;font-weight:400;');
+ if(T){['IMAGEN','ISO-C.BARRA-REF','NUMERADOR','NUMERADOR DE CAJA'].forEach((n,i)=>h+=X(455,by+26+i*33,105,30,n,'justify-content:flex-start;font-size:8px;')+X(563,by+22+i*33,36,30,'',BX));
+  ['DELICADO / FRAGIL','ISO/EXPORTA','CAJA DE RELLENO','LAMINA DE RELLENO'].forEach((n,i)=>h+=X(608,by+26+i*33,110,30,n,'justify-content:flex-end;font-size:8px;')+X(722,by+22+i*33,36,30,'',BX))}
+ else h+=X(535,by+40,110,26,'ETIQUETA LOTE','font-size:8px;')+X(650,by+36,35,26,'',BX);
+ return h}
+const sheet=()=>{const r=recOf(F.cl||''),t=r?trOf(r.ref):null;return blk(r,t,'t',47)+X(55,604,735,0,'','border-top:3px dashed #000')+blk(r,t,'b',612)};
+/* Redibuja solo la carta y conserva el cursor en la casilla que se está editando */
+function rs(){const s=$('#sheet');if(!s)return;const a=document.activeElement,p=s.contains(a)?a.dataset.p:null,pos=p?a.selectionStart:0;
+ s.innerHTML=sheet();$('#lks').innerHTML=lkS();if(a?.id!=='lk')$('#lk').value=F.cl||'';
+ if(p){const n=$(`#sheet [data-p="${p}"]`);if(n&&!n.disabled){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}
+
+function openR(k){const o=k?recOf(k):{lote:'',ref:'',nom:'',cant:'',cli:'',turno:'1',f:today()};
+ show(`<form data-f="rec" data-k="${esc(k||'')}" novalidate><h2>${k?'Editar registro':'Cargar nuevo registro'}</h2><ul class="err"></ul><div class="g2">${fl('Lote','lote',o.lote,'inputmode="numeric" placeholder="92219"'+(k?' readonly':''))}${fl('Ref','ref',o.ref,'placeholder="MEW 2181"')}</div>${fl('Nombre del mueble','nom',o.nom,'placeholder="MESA DE NOCHE NAPOLES x 2"')}<div class="g2" style="margin-top:16px">${fl('Cant.','cant',o.cant,'type="number" min="1"')}${fl('Cliente','cli',o.cli,'list="cl" placeholder="PP 6590 - VIRTUAL MUEBLES"')}${fl('Turno','turno',o.turno,'type="number" min="1" max="9"')}${fl('Fecha de entrega','f',o.f,'type="date"')}</div><datalist id="cl">${clis().map(c=>`<option value="${esc(c)}">`).join('')}</datalist><div class="acts"><button type="button" class="gh" data-a="close">Cancelar</button><button class="pri">Guardar registro</button></div></form>`)}
+function openL(k){const o=k?S.lotes.find(x=>x.n===k):{n:'LOTE-'+new Date().getFullYear()+'-'+String(S.lotes.length+1).padStart(3,'0'),est:'Pendiente',refs:[],f:today(),obs:''};
+ show(`<form data-f="lote" data-k="${esc(k||'')}" novalidate><h2>${k?'Editar lote':'Crear lote nuevo'}</h2><ul class="err"></ul><div class="g2">${fl('Número de lote','n',o.n,k?'readonly':'')}${sl('Estado','est',['Activo','Pendiente','Completado'],o.est)}${fl('Fecha','f',o.f,'type="date"')}</div><fieldset style="max-height:240px;overflow:auto"><legend>Registros de producción del lote</legend>${S.recs.map(r=>`<label class="ck"><input type="checkbox" name="refs" value="${esc(r.lote)}"${o.refs.includes(r.lote)?' checked':''}>${esc(r.lote)} · ${esc(r.ref)}: ${esc(r.nom)}</label>`).join('')}</fieldset>${fl('Observaciones','obs',o.obs)}<div class="acts"><button type="button" class="gh" data-a="close">Cancelar</button><button class="pri">Guardar lote</button></div></form>`)}
+function csv(t){const L=t.replace(/^﻿/,'').split(/\r?\n/).filter(x=>x.trim()),d=(L[0].match(/;/g)||[]).length>(L[0].match(/,/g)||[]).length?';':',',sp=l=>{const o=[];let c='',q=0;for(const ch of l){if(ch=='"')q=!q;else if(ch==d&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o.map(x=>x.trim())},H=sp(L[0]);return L.slice(1).map(l=>Object.fromEntries(sp(l).map((v,i)=>[H[i],v])))}
+const COL={lote:['lote'],ref:['ref','referencia'],nom:['nombre del mueble','nombre','mueble','producto'],cant:['cant.','cant','cantidad'],cli:['cliente'],turno:['turno'],f:['fecha de entrega','fecha']};
+async function ingest(f){const r=$('#res'),m=(c,t)=>{r.innerHTML=`<p class="msg ${c}">${esc(t)}</p>`},x=f.name.split('.').pop().toLowerCase();
+ if(f.size>10485760)return m('bad','El archivo supera los 10 MB.');
+ if(x==='pdf')return m('bad','La lectura automática de PDF todavía no está disponible. Sube el archivo en Excel o CSV.');
+ let rows;try{if(x==='csv')rows=csv(await f.text());else if(x==='xlsx'||x==='xls'){if(!window.XLSX)return m('bad','No se pudo cargar el lector de Excel. Usa un CSV.');const w=XLSX.read(await f.arrayBuffer(),{cellDates:true}),n=w.SheetNames.find(s=>nk(s)==='datos')||w.SheetNames[0];rows=XLSX.utils.sheet_to_json(w.Sheets[n],{raw:false,dateNF:'yyyy-mm-dd',defval:''})}else return m('bad','Formato no admitido. Usa .xlsx, .xls o .csv.')}catch(e){return m('bad','No pude leer el archivo. Revisa que no esté dañado.')}
+ const hs=rows[0]?Object.keys(rows[0]).map(nk):[];if(!['lote','ref','cant','cli'].every(k=>COL[k].some(a=>hs.includes(a))))return m('bad','No encontré las columnas LOTE, REF, NOMBRE DEL MUEBLE, CANT., CLIENTE, TURNO y FECHA DE ENTREGA.');
+ let ok=0,no=0;const seen=new Set(S.recs.map(a=>a.lote)),nw=[];
+ rows.forEach(w=>{const o={};for(const k in w)o[nk(k)]=String(w[k]).trim();const g=k=>{for(const a of COL[k])if(o[a])return o[a];return''},
+  lote=up(g('lote')),cant=parseInt(g('cant').replace(/\D/g,'')),tu=parseInt(g('turno'))||1;
+  if(!lote||!g('ref')||!g('cli')||!(cant>0)||seen.has(lote)){no++;return}
+  seen.add(lote);nw.push({lote,ref:up(g('ref')),nom:up(g('nom')),cant,cli:up(g('cli')),turno:tu,f:nd(g('f'))||today()});ok++});
+ S.recs=nw.reverse().concat(S.recs);save();m('ok',`Se cargaron ${ok} registros. Omitidos: ${no} (incompletos o con lote repetido).`);aud('CARGAR_ARCHIVO',`${f.name}: ${ok} cargados, ${no} omitidos`);save();toast('Archivo procesado.')}
+
+const A={tab:k=>{if(!can(k))return toast('Tu rol no tiene acceso a ese módulo.');view=k;F.te=null;F.img=null;render()},out:()=>{aud('CERRAR_SESION');S.ses=null;save();render()},forgot:()=>toast('Pide al administrador que restablezca tu contraseña.'),
+ close:()=>dlg.close(),print:()=>{const r=recOf(F.cl||'');aud('EMITIR_CARTA',r?`Lote ${r.lote} · ${r.ref}`:`Lote ${F.cl||''} (no encontrado)`);save();try{print()}catch(e){toast('Abre el archivo en el navegador para imprimir.')}},pick:()=>$('#fi').click(),newR:()=>openR(),editR:openR,newL:()=>openL(),editL:openL,chip:k=>{F.lc=k;render()},
+ goL:k=>{F.cl=k;view='carta';render()},
+ goC:k=>{const r=S.recs.find(x=>x.ref===k);if(!r)return toast('No hay lotes de esa referencia en la base de datos.');F.cl=r.lote;view='carta';render()},
+ goT:k=>{F.te=k;F.img=null;view='troq';render()},
+ delR:k=>show(`<h2>Eliminar registro</h2><p>Se eliminará el lote ${esc(k)} de la base de datos. Esta acción no se puede deshacer.</p><div class="acts"><button class="gh" data-a="close">Cancelar</button><button class="pri" data-a="delROk" data-k="${esc(k)}">Eliminar</button></div>`),
+ delROk:k=>{S.recs=S.recs.filter(r=>r.lote!==k);aud('ELIMINAR_REGISTRO','Lote '+k);S.lotes.forEach(l=>l.refs=l.refs.filter(x=>x!==k));done('Registro eliminado.')},
+ viewL:k=>{const x=S.lotes.find(l=>l.n===k);show(`<h2>${esc(x.n)}</h2><p>${bd(x.est)} &nbsp;${fdd(x.f)}</p><p>${esc(x.obs)}</p><h3>Registros</h3>${x.refs.map(r=>{const c=recOf(r);return`<p><b>${esc(r)}</b>${c?' · '+esc(c.ref)+': '+esc(c.nom)+', '+nf(c.cant)+' unidades':' · ya no está en la base de datos'}</p>`}).join('')}<div class="acts"><button class="pri" data-a="close">Cerrar</button></div>`)},
+ delL:k=>show(`<h2>Eliminar lote</h2><p>Se eliminará ${esc(k)}. Esta acción no se puede deshacer.</p><div class="acts"><button class="gh" data-a="close">Cancelar</button><button class="pri" data-a="delOk" data-k="${esc(k)}">Eliminar</button></div>`),
+ delOk:k=>{S.lotes=S.lotes.filter(l=>l.n!==k);aud('ELIMINAR_LOTE',k);done('Lote eliminado.')},
+ atab:k=>{F.at=k;render()},newU:()=>openU(),editU:openU,
+ expA:()=>{const q=x=>'"'+String(x).replace(/"/g,'""')+'"',c='\uFEFFFecha y hora;Usuario;Acción;Detalle\n'+audF().map(a=>[fts(a.t),a.u,a.act,a.det].map(q).join(';')).join('\n'),l=document.createElement('a');l.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));l.download='auditoria-producapp-'+today()+'.csv';document.body.append(l);l.click();l.remove();aud('EXPORTAR_AUDITORIA',audF().length+' registros');save()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.tagName==='A')e.preventDefault();A[b.dataset.a]?.(b.dataset.k,b)});
+const cT={};document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
+ if(el.id==='lk'){F.cl=el.value;return rs()}
+ if(d.p){if(d.p==='lote'){F.cl=el.value;return rs()}
+  const r=recOf(F.cl||'');if(!r)return;let t=trOf(r.ref);if(!t){t={ref:r.ref,prod:r.nom,logo:'',num:'',nc:'',obs:'',img:'',ml:'',ma:'',mp:''};S.troq.unshift(t)}
+  t[d.p.split('.').pop()]=el.value.trim();save();const key=r.lote+d.p;clearTimeout(cT[key]);cT[key]=setTimeout(()=>{aud('EDITAR_CARTA',`Lote ${r.lote} · ${r.ref} · ${LB[d.p]}: ${el.value.trim()}`);save()},1500);return rs()}
+ if(el.form?.dataset.f==='troq'&&/^m[lap]$/.test(el.name)){const f=el.form;$('#cp').innerHTML=calcP({ml:f.ml.value,ma:f.ma.value,mp:f.mp.value});return}
+ if(d.f){F[d.f]=el.value;if(LISTS[view]&&$('#list'))$('#list').innerHTML=LISTS[view]()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='fi'&&t.files[0])ingest(t.files[0]);
+ else if(t.dataset.urole){const u=S.users.find(x=>x.u===t.dataset.urole),old=u.role;if(old==='Administrador'&&u.act&&activeAdmins()<2){t.value=old;return toast('Debe quedar al menos un administrador activo.')}u.role=t.value;aud('CAMBIAR_ROL',`${u.u}: ${old} → ${u.role}`);save();toast('Rol actualizado.');if(u.u===S.ses.u){S.ses.role=u.role;save();view=first();render()}}
+ else if(t.dataset.perm){const[r,m]=t.dataset.perm.split('|'),l=S.perms[r]||(S.perms[r]=[]);t.checked?l.includes(m)||l.push(m):S.perms[r]=l.filter(x=>x!==m);aud('CAMBIAR_PERMISOS',`${r}: ${MODS.find(x=>x[0]===m)[1]} ${t.checked?'concedido':'retirado'}`);save();toast('Permiso actualizado.')}
+ else if(t.id==='hl'){F.hl=t.checked;$('#sheet').classList.toggle('hl',t.checked)}
+
+ else if(t.id==='mi'&&t.files[0]){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);F.img=c.toDataURL('image/jpeg',.7);$('#mp').innerHTML=imgP()};im.src=rd.result};rd.readAsDataURL(t.files[0])}
+ else if(t.name==='ref'&&t.form?.dataset.f==='troq'){const r=S.recs.find(x=>x.ref===up(t.value)),f=t.form;if(r&&!f.prod.value)f.prod.value=r.nom}});
+['dragover','drop'].forEach(n=>document.addEventListener(n,e=>{if(!e.target.closest?.('#dz'))return;e.preventDefault();if(n==='drop'&&e.dataTransfer.files[0])ingest(e.dataTransfer.files[0])}));
+/* Envío de formularios: por clic en el botón y por Enter, sin depender del evento submit (bloqueado en vistas previas sin permiso de formularios) */
+document.addEventListener('submit',e=>{e.preventDefault();go(e.target)});
+document.addEventListener('click',e=>{const b=e.target.closest('form[data-f] button:not([type=button])');if(!b)return;e.preventDefault();go(b.form)},true);
+document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||el.tagName!=='INPUT'||el.type==='checkbox'||el.type==='file')return;const f=el.closest('form[data-f]');if(!f)return;e.preventDefault();go(f)});
+let busy=0;const go=async f=>{if(busy)return;busy=1;try{await sub(f)}finally{busy=0}};
+async function sub(f){const t=f.dataset.f,fd=new FormData(f),v=Object.fromEntries(fd),er=[];
+ if(t==='mapq'){F.mq=v.q.trim();F.mc=v.c;F.m=1;$('#res').innerHTML=resM();return}
+ if(t==='login'){const u=S.users.find(x=>x.u.toLowerCase()===v.u.trim().toLowerCase());
+  if(!u||u.h!==await sha(v.p)){er.push('El usuario o la contraseña no coinciden.');aud('INTENTO_FALLIDO','Usuario: '+v.u.trim().slice(0,40),'-');save()}else if(!u.act)er.push('Este usuario está inactivo. Pide al administrador que lo active.');else if(u.role!==v.r)er.push('Ese usuario no tiene el rol seleccionado.');
+  else{S.ses={u:u.u,role:u.role};F={};view=first();aud('INICIAR_SESION');save();return render()}}
+ else if(t==='rec'){const k=f.dataset.k;v.lote=up(v.lote);v.ref=up(v.ref);v.nom=up(v.nom);v.cli=up(v.cli);v.cant=Number(v.cant);v.turno=Number(v.turno);
+  if(!/^[A-Z0-9-]{1,20}$/.test(v.lote))er.push('El lote debe tener de 1 a 20 caracteres (letras, números y guiones).');else if(!k&&recOf(v.lote))er.push('Ya existe un registro con ese lote.');
+  if(!/^[A-Z0-9 .\-]{2,30}$/.test(v.ref))er.push('La ref debe tener de 2 a 30 caracteres (ej. MEW 2181).');
+  if(v.nom.length<2)er.push('Escribe el nombre del mueble.');if(v.cli.length<2)er.push('Escribe el cliente.');
+  if(!Number.isInteger(v.cant)||v.cant<1||v.cant>1e6)er.push('La cantidad debe ser un entero entre 1 y 1.000.000.');
+  if(!Number.isInteger(v.turno)||v.turno<1||v.turno>9)er.push('El turno debe ser un número entero entre 1 y 9.');
+  if(!v.f)er.push('Indica la fecha de entrega.');
+  if(!er.length){const o={lote:v.lote,ref:v.ref,nom:v.nom,cant:v.cant,cli:v.cli,turno:v.turno,f:v.f};k?S.recs[S.recs.findIndex(r=>r.lote===k)]=o:S.recs.unshift(o);aud(k?'EDITAR_REGISTRO':'CREAR_REGISTRO',`Lote ${o.lote} · ${o.ref}`);return done('Registro guardado.')}}
+ else if(t==='lote'){const k=f.dataset.k,refs=fd.getAll('refs');v.n=v.n.trim().toUpperCase();
+  if(!/^[A-Z0-9-]{4,20}$/.test(v.n))er.push('El número de lote debe tener de 4 a 20 caracteres (letras, números y guiones).');else if(!k&&S.lotes.some(l=>l.n===v.n))er.push('Ya existe un lote con ese número.');
+  if(!refs.length)er.push('Selecciona al menos un registro.');if(!v.f)er.push('Indica la fecha.');
+  if(!er.length){const o={n:v.n,est:v.est,refs,f:v.f,obs:v.obs.trim()};k?S.lotes[S.lotes.findIndex(l=>l.n===k)]=o:S.lotes.unshift(o);aud(k?'EDITAR_LOTE':'CREAR_LOTE',o.n);return done('Lote guardado.')}}
+ else if(t==='troq'){const d={};for(const[k,x]of fd)d[k]=String(x).trim();d.ref=up(d.ref);d.prod=up(d.prod);const old=trOf(F.te);
+  if(!/^[A-Z0-9 .\-]{2,30}$/.test(d.ref))er.push('La referencia debe tener de 2 a 30 caracteres (ej. GLB 3197).');else if(!old&&trOf(d.ref))er.push('Ya existe un troquelado con esa referencia. Edítalo desde Buscar mapas.');
+  if(d.prod.length<2)er.push('Escribe el nombre del mueble.');
+  [['ml','Largo'],['ma','Ancho'],['mp','Pestaña']].forEach(([k,l])=>{if(!(+d[k]>0))er.push('Mapa: '+l.toLowerCase()+' debe ser un número mayor que 0.')});
+  if(d.nc&&!(Number.isInteger(+d.nc)&&+d.nc>=0))er.push('El número de cajas debe ser un entero.');
+  if(!er.length){const n={...d,img:F.img??old?.img??''};if(old)S.troq[S.troq.indexOf(old)]=n;else S.troq.unshift(n);aud(old?'EDITAR_MAPA':'CREAR_MAPA',`${n.ref}: ${n.ml} × ${n.ma} × ${n.mp}`);F.te=null;F.img=null;
+   const r=S.recs.find(x=>x.ref===n.ref);if(r){F.cl=r.lote;view='carta'}else{F.mq=n.ref;F.mc='';F.m=1;view='map'}save();render();return toast(r?'Troquelado guardado.':'Troquelado guardado. Aún no hay lotes con esa referencia.')}}
+ else if(t==='usr'){const k=f.dataset.k,u=v.u.trim(),ex=k?S.users.find(x=>x.u===k):null;
+  if(!k){if(!/^[A-Za-z0-9._@-]{3,40}$/.test(u))er.push('El usuario debe tener de 3 a 40 caracteres (letras, números, punto, guion o @).');else if(S.users.some(x=>x.u.toLowerCase()===u.toLowerCase()))er.push('Ya existe un usuario con ese nombre.')}
+  if(!k||v.p){if(v.p.length<8||!/[A-Za-z]/.test(v.p)||!/\d/.test(v.p))er.push('La contraseña debe tener mínimo 8 caracteres, con letras y números.');else if(v.p!==v.p2)er.push('Las contraseñas no coinciden.')}
+  const act=k?v.act==='Activo':true;
+  if(ex&&ex.u===S.ses.u&&!act)er.push('No puedes desactivar tu propio usuario.');
+  if(ex&&ex.role==='Administrador'&&ex.act&&(!act||v.role!=='Administrador')&&activeAdmins()<2)er.push('Debe quedar al menos un administrador activo.');
+  if(!er.length){if(ex){const ch=[];if(ex.role!==v.role)ch.push(`rol ${ex.role} → ${v.role}`);if(ex.act!==act)ch.push(act?'activado':'desactivado');if(v.p){ex.h=await sha(v.p);ch.push('contraseña restablecida')}ex.role=v.role;ex.act=act;aud('EDITAR_USUARIO',`${ex.u}: ${ch.join(', ')||'sin cambios'}`);if(ex.u===S.ses.u){S.ses.role=ex.role;if(!can(view))view=first()}}
+   else{S.users.push({u,role:v.role,h:await sha(v.p),act:true});aud('CREAR_USUARIO',`${u} (${v.role})`)}return done('Usuario guardado.')}}
+ const l=f.querySelector('.err');l.innerHTML=er.map(x=>'<li>'+esc(x)+'</li>').join('');l.scrollIntoView?.({block:'center'})}
+(async()=>{try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S){S=await seed()}S.audit??=[];S.perms??=JSON.parse(JSON.stringify(PERM0));S.users.forEach(u=>u.act??=true);if(S.ses&&!can(view))view=first();save();render()})();
+</script></body></html>
